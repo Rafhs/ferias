@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark-gray, .dark-gray *));
+
+:root {
+  --bg-app: #f4f2ec;
+  --bg-card: #ffffff;
+  --bg-muted: #ebe8e0;
+  --border-app: #d4d0c6;
+  --text-main: #15161a;
+  --text-muted: #4a4d55;
+}
+
+[data-theme="dark-gray"],
+.dark-gray {
+  --bg-app: #1e2024;
+  --bg-card: #272a30;
+  --bg-muted: #2f323a;
+  --border-app: #383c46;
+  --text-main: #f1f2f4;
+  --text-muted: #9ea3ae;
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  font-family: Arial, Helvetica, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+html:not(.dark-gray) {
+  .text-emerald-600 { color: var(--color-emerald-800); }
+  .text-emerald-700 { color: var(--color-emerald-800); }
+  .text-amber-600   { color: var(--color-amber-800); }
+  .text-amber-700   { color: var(--color-amber-800); }
+  .text-rose-600    { color: var(--color-rose-700); }
+  .text-rose-700    { color: var(--color-rose-800); }
+  .text-blue-500,
+  .text-blue-600    { color: var(--color-blue-700); }
+  .text-blue-700    { color: var(--color-blue-800); }
+  .text-purple-500,
+  .text-purple-600  { color: var(--color-purple-700); }
+  .text-purple-700  { color: var(--color-purple-800); }
+  .text-zinc-600    { color: var(--color-zinc-700); }
+
+  .bg-emerald-500\/10 { background-color: color-mix(in oklab, var(--color-emerald-500) 16%, transparent); }
+  .bg-amber-500\/10   { background-color: color-mix(in oklab, var(--color-amber-500) 18%, transparent); }
+  .bg-rose-500\/10    { background-color: color-mix(in oklab, var(--color-rose-500) 14%, transparent); }
+  .bg-blue-500\/10    { background-color: color-mix(in oklab, var(--color-blue-500) 14%, transparent); }
+  .bg-purple-500\/10  { background-color: color-mix(in oklab, var(--color-purple-500) 14%, transparent); }
+
+  .opacity-60 { opacity: 0.78; }
+  .opacity-50 { opacity: 0.7; }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #6b6e76;
+    opacity: 1;
+  }
+}
+
+.single-line-header {
+  white-space: nowrap;
+}
